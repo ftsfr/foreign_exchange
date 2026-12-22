@@ -60,8 +60,8 @@ DAY_COUNT_BASIS = {
     "USD": 360,
 }
 
-# Last date of the sample, the same as in the cip pipeline.
-SAMPLE_END = "2025-03-01"
+# Last date of the sample. None: the sample ends with the quotes on disk, as in the cip pipeline.
+SAMPLE_END = None
 
 
 def fill_gaps(df):
@@ -186,8 +186,8 @@ def calculate_fx(end_date=SAMPLE_END, data_dir=DATA_DIR):
 
     Parameters
     ----------
-    end_date : str
-        End date for the data
+    end_date : str, optional
+        Last date to use. By default, all the quotes on disk.
     data_dir : Path, optional
         Directory containing the FX data files.
 

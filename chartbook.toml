@@ -86,7 +86,9 @@ These are total returns. For the excess return of Menkhoff et al. (2012) and Let
 
 AUD, CAD, CHF, EUR, GBP, JPY, NZD, SEK, and USD, which is cash earning the USD rate.
 
-EUR ends on 2022-01-03, because its rate series (EONIA swaps) ends on 2021-12-31. Extending it needs a 3-month OIS series on ESTR. The other series end on 2025-02-28.
+EUR ends on 2022-01-03, because its rate series (EONIA swaps) ends on 2021-12-31. Extending it needs a 3-month OIS series on ESTR. The other series end on 2025-06-17.
+
+CHF earns about 0.18 percentage points a year too little until the end of 2017, because its rate series is SARON swaps, whose early history lies below the TOIS swaps used at the time.
 
 ### Data Source
 

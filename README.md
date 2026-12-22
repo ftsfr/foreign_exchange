@@ -44,18 +44,19 @@ Missing quotes inside a series are filled with the last one. Nothing is filled a
 
 | Series | First return | Last return | Rows |
 |---|---|---|---|
-| AUD | 2001-10-24 | 2025-02-28 | 6,093 |
-| CAD | 2002-05-06 | 2025-02-28 | 5,955 |
-| CHF | 2009-09-23 | 2025-02-28 | 4,028 |
+| AUD | 2001-10-24 | 2025-06-17 | 6,170 |
+| CAD | 2002-05-06 | 2025-06-17 | 6,032 |
+| CHF | 2009-09-23 | 2025-06-17 | 4,105 |
 | EUR | 1999-02-09 | 2022-01-03 | 5,965 |
-| GBP | 2000-12-15 | 2025-02-28 | 6,312 |
-| JPY | 2002-03-18 | 2025-02-28 | 5,990 |
-| NZD | 2002-09-05 | 2025-02-28 | 5,867 |
-| SEK | 2004-08-04 | 2025-02-28 | 5,368 |
-| USD | 2001-12-05 | 2025-02-28 | 6,063 |
+| GBP | 2000-12-15 | 2025-06-17 | 6,389 |
+| JPY | 2002-03-18 | 2025-06-17 | 6,067 |
+| NZD | 2002-09-05 | 2025-06-17 | 5,944 |
+| SEK | 2004-08-04 | 2025-06-17 | 5,445 |
+| USD | 2001-12-05 | 2025-06-17 | 6,140 |
 
 - **EUR.** The rate is `EUSWEC`, the EONIA swap, whose last quote is 2021-12-31. Extending EUR needs a 3-month OIS series on ESTR, the rate that replaced EONIA, added to `src/pull_bbg_foreign_exchange.py` and joined to the old one. Rates implied by FX forwards would also fill the gap, but they include the cross-currency basis, so we do not use them.
-- **End date.** The sample stops at the end of February 2025 (`SAMPLE_END` in `src/calc_fx.py`), like the CIP pipeline's, which uses the same quotes. The quotes pulled in June 2025 go to 2025-06-17. We kept the common end date so that the two datasets cover the same period.
+- **CHF.** The rate is `SFSNTC`, the SARON swap. Until 1 August 2017 its history is exactly 0.18 percentage points below the TOIS swap (`SFSOC`), the market's rate at the time, in the rates that Siriwardane, Sunderam and Wallen post with "Segmented Arbitrage". So CHF earns about 0.18 percentage points a year too little here until the end of 2017, or about 0.0005% a day. Using TOIS through 2017 needs a new Bloomberg pull. The README of the `cip` pipeline, which uses the same quotes, describes it.
+- **End date.** The sample ends with the quotes on disk, pulled in June 2025. To stop earlier, set `SAMPLE_END` in `src/calc_fx.py`.
 
 ## Relation to the papers
 
@@ -105,7 +106,7 @@ The June 2026 code still had these errors, fixed in December 2026:
 | SEK | 1.247 | -0.75 | -0.42 | 5,369 | 5,368 |
 | USD | 1.716 | 1.25 | 1.76 | 6,064 | 6,063 |
 
-The percentages are compound annual total returns over each series' own sample. The EUR sample now ends in January 2022.
+The percentages are compound annual total returns over each series' own sample. All columns of this table stop at the end of February 2025, where the old file ended. The EUR sample now ends in January 2022.
 
 ## Requirements
 
