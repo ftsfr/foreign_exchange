@@ -16,10 +16,21 @@ def generate_fx_cumulative_returns_chart():
     # Load FX returns data
     df = pd.read_parquet(DATA_DIR / "ftsfr_fx_returns.parquet")
 
+    # Start every line on the first date all series have, so that the levels are comparable
+    start = df.groupby('unique_id')['ds'].min().max()
+    df = df[df['ds'] >= start]
+
     # Calculate cumulative returns
     df = df.sort_values(['unique_id', 'ds'])
     df['cumulative'] = df.groupby('unique_id')['y'].transform(
         lambda x: (1 + x).cumprod()
+    )
+
+    # Say in the subtitle which series end before the others
+    last = df.groupby('unique_id')['ds'].max()
+    ended = "".join(
+        f" {name} ends in {date:%B %Y}, with its rate series."
+        for name, date in last[last < last.max()].items()
     )
 
     # Create line chart
@@ -28,7 +39,11 @@ def generate_fx_cumulative_returns_chart():
         x="ds",
         y="cumulative",
         color="unique_id",
-        title="Foreign Exchange Cumulative Returns",
+        title=(
+            f"Foreign Exchange Cumulative Returns since {start:%B %Y}"
+            "<br><sup>Total return in USD of holding each currency and earning its "
+            f"3-month OIS rate.{ended}</sup>"
+        ),
         labels={
             "ds": "Date",
             "cumulative": "Cumulative Return (Growth of $1)",

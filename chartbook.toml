@@ -1,6 +1,6 @@
 [project]
 name = "Foreign Exchange Returns"
-description = "Daily FX returns for USD invested in foreign currencies via overnight repo markets"
+description = "Daily total returns in USD of holding foreign currencies and earning their 3-month OIS rates"
 contributors = [
     "Jeremy Bejarano",
     "Kunj Mehta",
@@ -18,12 +18,12 @@ build = "doit"
 [notebooks.summary_fx_returns]
 name = "summary_fx_returns"
 description = "Summary statistics and visualization of FX returns"
-path = "_output/summary_fx_returns.ipynb"
+path = "_output/summary_fx_returns_ipynb.ipynb"
 publishable = true
 
 [dataframes.ftsfr_fx_returns]
 name = "ftsfr_fx_returns"
-description = "Daily FX returns for USD invested in 9 foreign currencies"
+description = "Daily total returns in USD of 8 foreign currencies earning their 3-month OIS rates, and of USD cash"
 sources = [
     "Bloomberg FX",
 ]
@@ -56,38 +56,46 @@ date_col = "ds"
 docs = """
 ## Foreign Exchange Returns
 
-Daily returns for USD invested in foreign currencies via overnight repo markets.
+Daily total returns, in US dollars, of holding a foreign currency and earning its 3-month OIS rate, a proxy for the short rate.
+
+Data built before December 2026 held interest-rate levels, not returns, and should be rebuilt. The README has the details.
 
 ### Columns
 
 | Column | Description |
 |--------|-------------|
-| unique_id | Currency identifier (e.g., EUR_return) |
+| unique_id | Series identifier (e.g., EUR_return) |
 | ds | Date |
-| y | Daily annualized return (percent) |
+| y | Daily total return in USD, as a decimal (0.01 is 1%) |
 
 ### Methodology
 
 $$
-ret_{t,i} = (spot_{t-1,i} / spot_{t,i}) × fret_{t,i}
+ret_{t,i} = (spot_{t-1,i} / spot_{t,i}) × (1 + rate_{t-1,i} / 100 × days_t / basis_i) - 1
 $$
 
 Where:
-- spot: Exchange rate (how much 1 USD is worth in foreign currency)
-- fret: Foreign currency return in overnight repo market
+- spot: Price of 1 USD in the foreign currency
+- rate: 3-month OIS rate in percent a year, known at t-1
+- days: Calendar days from t-1 to t (three from Friday to Monday)
+- basis: 365 for AUD, CAD, GBP, JPY and NZD; 360 for CHF, EUR, SEK and USD
 
-### Currencies
+These are total returns. For the excess return of Menkhoff et al. (2012) and Lettau et al. (2014), subtract USD_return. The dataset holds single currencies at a daily frequency. It does not replicate the papers' monthly portfolios.
 
-AUD, CAD, CHF, EUR, GBP, JPY, NZD, SEK, USD
+### Series
+
+AUD, CAD, CHF, EUR, GBP, JPY, NZD, SEK, and USD, which is cash earning the USD rate.
+
+EUR ends on 2022-01-03, because its rate series (EONIA swaps) ends on 2021-12-31. Extending it needs a 3-month OIS series on ESTR. The other series end on 2025-02-28.
 
 ### Data Source
 
-Bloomberg FX spot rates and OIS interest rates
+Bloomberg FX spot rates and 3-month OIS rates
 """
 
 [charts.fx_cumulative_returns]
 name = "Foreign Exchange Cumulative Returns"
-description = "Cumulative returns showing growth of $1 invested in foreign currencies"
+description = "Growth of $1 held in each currency since September 2009"
 dataframe = "ftsfr_fx_returns"
 path = "./_output/fx_cumulative_returns.html"
 tags = [
@@ -99,17 +107,19 @@ tags = [
 docs = """
 ## Foreign Exchange Cumulative Returns
 
-Cumulative returns showing growth of $1 invested in foreign currencies via overnight repo markets.
+Growth of $1 held in each currency and earning its 3-month OIS rate, in US dollars.
 
-### Currencies
+### Series
 
-AUD, CAD, CHF, EUR, GBP, JPY, NZD, SEK, USD
+AUD, CAD, CHF, EUR, GBP, JPY, NZD, SEK, and USD cash
 
 ### Calculation
 
 Cumulative return = Product of (1 + daily return) over time
 
+Every line starts in September 2009, when the last series (CHF) begins, so the levels can be compared. EUR ends in January 2022, with its rate series.
+
 ### Data Source
 
-Bloomberg FX spot rates and OIS interest rates
+Bloomberg FX spot rates and 3-month OIS rates
 """

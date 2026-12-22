@@ -2,7 +2,8 @@
 Create FTSFR standardized datasets for foreign exchange returns.
 
 Outputs:
-- ftsfr_fx_returns.parquet: Daily FX returns for USD invested in foreign currencies
+- ftsfr_fx_returns.parquet: Daily total returns in USD (decimal) of 8 foreign currencies
+  earning their 3-month OIS rate, and of USD cash
 """
 
 import sys

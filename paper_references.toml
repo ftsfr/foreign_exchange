@@ -33,3 +33,17 @@ lessons_learned = [
     "Accounting for downside risk is crucial in understanding asset returns across different markets.",
     "A unified risk model can provide better insights than asset-specific models.",
 ]
+
+[Menkhoff2012Momentum]
+title = "Currency Momentum Strategies"
+authors = "Lukas Menkhoff, Lucio Sarno, Maik Schmeling, and Andreas Schrimpf"
+year = 2012
+journal = "Journal of Financial Economics"
+description = "The paper studies momentum in currencies, with six portfolios sorted on past returns from January 1976 to January 2010. It is listed for reference and is not used in this pipeline."
+empirical_facts = [
+    "Past winner currencies outperform past loser currencies by up to about 10% a year in excess returns.",
+    "Currency momentum differs from the carry trade.",
+]
+lessons_learned = [
+    "Transaction costs explain part of currency momentum returns, and limits to arbitrage help explain why they persist.",
+]
