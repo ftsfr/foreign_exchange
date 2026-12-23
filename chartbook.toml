@@ -10,16 +10,16 @@ copyright = "2025"
 os_compatibility = [
     "Windows/Linux/MacOS (requires Bloomberg)",
 ]
-requires_chartbook = ">=0.6.0"
+requires_chartbook = ">=0.7.1.dev0"
 
 [scripts]
-build = "doit"
+build = "uv run doit"
 
 [notebooks.summary_fx_returns]
 name = "summary_fx_returns"
 description = "Summary statistics and visualization of FX returns"
 path = "_output/summary_fx_returns_ipynb.ipynb"
-publishable = true
+publish = true
 
 [dataframes.ftsfr_fx_returns]
 name = "ftsfr_fx_returns"
@@ -98,7 +98,7 @@ Bloomberg FX spot rates and 3-month OIS rates
 [charts.fx_cumulative_returns]
 name = "Foreign Exchange Cumulative Returns"
 description = "Growth of $1 held in each currency since September 2009"
-dataframe = "ftsfr_fx_returns"
+depends_on = ["dataframe/ftsfr_fx_returns"]
 path = "./_output/fx_cumulative_returns.html"
 tags = [
     "FX",
