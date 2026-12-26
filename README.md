@@ -2,6 +2,8 @@
 
 Daily returns, in US dollars, of holding each of 8 currencies and earning its short-term interest rate, from as early as 1999 to June 2025.
 
+**Replication.** It follows the return definition of Menkhoff, Sarno, Schmeling and Schrimpf (2012) for single currencies and does not replicate their portfolios; as a check, the average excess return has a correlation of 0.91 with that of the currency portfolios of He, Kelly and Manela (2017) (see the [replication notes](docs_src/replication_notes.md#relation-to-the-papers)).
+
 ## What you get
 
 | File in `_data/` | Content |
@@ -44,7 +46,6 @@ has revised its data.
 - **Monday's return holds three days of interest.**
 - **EUR ends on 2022-01-03,** because its rate series does.
 - **CHF earns about 0.18 percentage points a year too little until the end of 2017,** because of the history of its rate series.
-- **This is not a replication of the papers' currency portfolios.** The notes compare the two.
 
 ## Method
 
